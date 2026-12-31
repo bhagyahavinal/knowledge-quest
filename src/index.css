@@ -1,0 +1,223 @@
+@import '@xyflow/react/dist/style.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --kq-bg-rgb: 241 245 249;
+  --kq-bg2-rgb: 255 255 255;
+  --kq-bg: #f1f5f9;
+  --kq-bg-secondary: #e2e8f0;
+  --kq-card: rgba(255, 255, 255, 0.92);
+  --kq-card-hover: rgba(248, 250, 252, 0.98);
+  --kq-border: rgba(100, 116, 139, 0.28);
+  --kq-text: #0f172a;
+  --kq-text-muted: #475569;
+  --kq-grid-line: rgba(99, 102, 241, 0.08);
+  --kq-canvas-bg: #eef2ff;
+}
+
+.dark {
+  --kq-bg-rgb: 4 7 17;
+  --kq-bg2-rgb: 8 15 32;
+  --kq-bg: #040711;
+  --kq-bg-secondary: #080f20;
+  --kq-card: rgba(11, 19, 39, 0.78);
+  --kq-card-hover: rgba(16, 28, 56, 0.92);
+  --kq-border: rgba(56, 189, 248, 0.16);
+  --kq-text: #f8fafc;
+  --kq-text-muted: #94a3b8;
+  --kq-grid-line: rgba(6, 182, 212, 0.075);
+  --kq-canvas-bg: #050a18;
+}
+
+@layer base {
+  html {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background-color: var(--kq-bg);
+    color: var(--kq-text);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--kq-bg);
+    color: var(--kq-text);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: 'Space Grotesk', 'Inter', system-ui, sans-serif;
+  }
+}
+
+/* Glass card utility */
+.kq-glass {
+  background: var(--kq-card);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--kq-border);
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.04);
+}
+
+.kq-glass-hover {
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+}
+
+.kq-glass-hover:hover {
+  background: var(--kq-card-hover);
+  border-color: rgba(6, 182, 212, 0.45);
+  box-shadow: 0 16px 36px -12px rgba(6, 182, 212, 0.25), 0 0 24px -8px rgba(99, 102, 241, 0.3);
+}
+
+/* CSS 3D Perspective & Flip Utilities */
+.kq-perspective {
+  perspective: 1200px;
+}
+
+.kq-preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.kq-backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.kq-rotate-y-180 {
+  transform: rotateY(180deg);
+}
+
+/* Animated holographic border sweep */
+@keyframes kq-border-glow {
+  0%, 100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 0.9;
+  }
+}
+
+.kq-holo-glow {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: kq-border-glow 4s ease-in-out infinite;
+  }
+}
+
+@keyframes kq-orb-float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.kq-orb-float {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: kq-orb-float 4.5s ease-in-out infinite;
+  }
+}
+
+/* Subtle cyber grid background */
+.kq-bg-grid {
+  background-image:
+    linear-gradient(to right, var(--kq-grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--kq-grid-line) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+
+/* Custom sleek scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.28);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(99, 102, 241, 0.5);
+}
+
+/* React Flow overrides for dark & light cyber theme */
+.react-flow__controls {
+  border-radius: 0.75rem !important;
+  overflow: hidden;
+  border: 1px solid var(--kq-border) !important;
+  box-shadow: 0 8px 24px -8px rgba(0, 0, 0, 0.45) !important;
+}
+
+.react-flow__controls-button {
+  background: var(--kq-bg-secondary) !important;
+  color: var(--kq-text) !important;
+  border-bottom: 1px solid var(--kq-border) !important;
+  fill: var(--kq-text) !important;
+}
+
+.react-flow__controls-button:hover {
+  background: rgba(99, 102, 241, 0.25) !important;
+}
+
+.react-flow__minimap {
+  background: var(--kq-bg-secondary) !important;
+  border: 1px solid var(--kq-border) !important;
+  border-radius: 0.75rem !important;
+}
+
+.react-flow__attribution {
+  background: rgba(8, 11, 22, 0.55) !important;
+  color: #64748b !important;
+  font-size: 10px !important;
+  padding: 2px 6px !important;
+  border-radius: 6px 0 0 0;
+}
+
+.react-flow__attribution a {
+  color: #94a3b8 !important;
+}
+
+/* Focus ring polish */
+button:focus-visible,
+a:focus-visible,
+select:focus-visible {
+  outline: 2px solid #6366f1;
+  outline-offset: 2px;
+}
+
+@media print {
+  body.printing-certificate-only * {
+    visibility: hidden !important;
+  }
+
+  body.printing-certificate-only .print-certificate,
+  body.printing-certificate-only .print-certificate * {
+    visibility: visible !important;
+  }
+
+  body.printing-certificate-only .print-certificate {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    border: 0;
+    background: #fff !important;
+    color: #111827 !important;
+    box-shadow: none;
+  }
+
+  body.printing-certificate-only .print-certificate * {
+    color: #111827 !important;
+  }
+}
